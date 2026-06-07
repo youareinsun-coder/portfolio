@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>유인선 | 자기소개</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0f0f0f;
+      --bg-secondary: #1a1a1a;
+      --bg-card: #222222;
+      --accent: #c8102e;
+      --accent-hover: #e01535;
+      --text-primary: #f0f0f0;
+      --text-secondary: #a0a0a0;
+      --border: #2e2e2e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* ── 공통 ── */
+    section {
+      padding: 80px 24px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      background-color: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      animation: fadeIn 1s ease both;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      padding: 6px 18px;
+      border-radius: 999px;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+
+    .hero-name span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      animation: fadeInUp 0.8s ease 0.6s both;
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 3px;
+      background-color: var(--accent);
+      border-radius: 2px;
+      animation: fadeInUp 0.8s ease 0.7s both;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 480px;
+      font-weight: 300;
+      animation: fadeInUp 0.8s ease 0.8s both;
+    }
+
+    /* ── About ── */
+    #about {
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .about-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .about-card:hover {
+      border-color: var(--accent);
+    }
+
+    .about-card .label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .about-card .value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .about-quote {
+      background-color: var(--bg-card);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      font-weight: 300;
+    }
+
+    /* ── 관심사 ── */
+    #interests {
+      background-color: var(--bg-secondary);
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .interest-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .interest-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(200, 16, 46, 0.15);
+    }
+
+    .interest-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .interest-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .interest-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .interest-desc strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background-color: var(--bg-primary);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 40px 24px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 300;
+    }
+
+    footer .footer-accent {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── 애니메이션 ── */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── 반응형 ── */
+    @media (max-width: 600px) {
+      section { padding: 60px 16px; }
+
+      .about-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .interests-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">ENFP · B형</span>
+      <h1 class="hero-name"><span>유</span>인선</h1>
+      <p class="hero-subtitle">초등학교 교사</p>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">가르치고, 읽고, 뛰고, 무대에 서는 삶을 살고 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <p class="section-title">About</p>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="label">나이</div>
+          <div class="value">32세</div>
+        </div>
+        <div class="about-card">
+          <div class="label">직업</div>
+          <div class="value">교사</div>
+        </div>
+        <div class="about-card">
+          <div class="label">MBTI</div>
+          <div class="value">ENFP</div>
+        </div>
+        <div class="about-card">
+          <div class="label">혈액형</div>
+          <div class="value">B형</div>
+        </div>
+      </div>
+      <div class="about-quote">
+        초등학교 교단에 서는 동시에, 매년 소극장 무대에도 섭니다. 책과 영화, 축구와 연극 — 좋아하는 것들이 저를 만들어 왔습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 관심사 -->
+  <section id="interests">
+    <div class="container">
+      <p class="section-title">Interests</p>
+      <div class="interests-grid">
+
+        <div class="interest-card">
+          <div class="interest-icon">📚</div>
+          <div class="interest-title">독서</div>
+          <div class="interest-desc">
+            가장 좋아하는 작가는 <strong>알베르 카뮈</strong>.<br />
+            대표작 《시지프 신화》를 특히 좋아합니다.
+          </div>
+        </div>
+
+        <div class="interest-card">
+          <div class="interest-icon">⚽</div>
+          <div class="interest-title">축구</div>
+          <div class="interest-desc">
+            직접 뛰는 것도, 경기를 보는 것도 모두 좋아합니다.<br />
+            응원팀은 <strong>리버풀 FC</strong>,<br />
+            좋아하는 선수는 <strong>모하메드 살라</strong>입니다.
+          </div>
+        </div>
+
+        <div class="interest-card">
+          <div class="interest-icon">🎭</div>
+          <div class="interest-title">연극</div>
+          <div class="interest-desc">
+            대학 연극 동아리가 시작이었습니다.<br />
+            교사가 된 이후로도 <strong>매년 소극장</strong>에서 한 작품씩 무대에 올리고 있습니다. 연출과 연기, 둘 다 합니다.
+          </div>
+        </div>
+
+        <div class="interest-card">
+          <div class="interest-icon">🎬</div>
+          <div class="interest-title">영화</div>
+          <div class="interest-desc">
+            좋아하는 감독은 <strong>쿠엔틴 타란티노</strong>.<br />
+            장르를 가리지 않고 즐겨 봅니다.
+          </div>
+        </div>
+
+        <div class="interest-card">
+          <div class="interest-icon">🍣</div>
+          <div class="interest-title">음식</div>
+          <div class="interest-desc">
+            <strong>날로 먹는 것</strong>을 특히 좋아합니다.<br />
+            회, 육회 등 신선한 음식이라면 사족을 못 씁니다.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>유인선 &nbsp;·&nbsp; 초등학교 교사 &nbsp;·&nbsp; <span class="footer-accent">YNWA</span></p>
+  </footer>
+
+</body>
+</html>
